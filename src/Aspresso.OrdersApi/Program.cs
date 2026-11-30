@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 builder.AddNpgsqlDbContext<CoffeeDb>("coffeedb");
+builder.AddRedisOutputCache("cache");
 
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
@@ -22,6 +23,7 @@ builder.Services.AddMcpServer()
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseOutputCache();
 
 if (app.Environment.IsDevelopment())
 {
@@ -35,7 +37,8 @@ await using (var scope = app.Services.CreateAsyncScope())
 
 app.MapGet("/", () => "☕ Aspresso orders-api is brewing. Try /menu.");
 
-app.MapGet("/menu", (MenuService menu, CancellationToken cancellationToken) => menu.GetMenuAsync(cancellationToken));
+app.MapGet("/menu", (MenuService menu, CancellationToken cancellationToken) => menu.GetMenuAsync(cancellationToken))
+    .CacheOutput();
 
 app.MapPost("/orders", async (PlaceOrderRequest request, OrderService orders, CancellationToken cancellationToken) =>
     await orders.PlaceOrderAsync(request, cancellationToken) is { } order

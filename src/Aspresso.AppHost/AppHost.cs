@@ -8,12 +8,15 @@ var coffeeDb = builder.AddPostgres("postgres").WithDataVolume()
     .AddDatabase("coffeedb");
 coffeeDb.WithPostgresMcp();
 
+var cache = builder.AddRedis("cache");
+
 var barista = builder.AddDotnetProject("barista", "../Aspresso.Barista/Aspresso.Barista.csproj")
     .WithHttpHealthCheck("/health");
 
 var orders = builder.AddDotnetProject("orders-api", "../Aspresso.OrdersApi/Aspresso.OrdersApi.csproj")
     .WithReference(coffeeDb).WaitFor(coffeeDb)
     .WithReference(barista).WaitFor(barista)
+    .WithReference(cache).WaitFor(cache)
     .WithEnvironment("HappyHour__Discount", happyHour)
     .WithHttpHealthCheck("/health")
     .WithMcpServer("/mcp")

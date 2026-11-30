@@ -8,14 +8,10 @@ public sealed class MenuService(CoffeeDb db, IOptions<HappyHourOptions> happyHou
 {
     public async Task<MenuDto> GetMenuAsync(CancellationToken cancellationToken)
     {
-        var drinks = await db.Drinks.AsNoTracking().OrderBy(d => d.Price).ThenBy(d => d.Name).ToListAsync(cancellationToken);
-        // DEMO: act 4
-        foreach (var drink in drinks)
-        {
-            drink.Ingredients = await db.Ingredients.AsNoTracking()
-                .Where(i => i.DrinkId == drink.Id)
-                .ToListAsync(cancellationToken);
-        }
+        var drinks = await db.Drinks.AsNoTracking()
+            .Include(d => d.Ingredients)
+            .OrderBy(d => d.Price).ThenBy(d => d.Name)
+            .ToListAsync(cancellationToken);
 
         var milks = await db.MilkOptions.AsNoTracking().OrderBy(m => m.Id).ToListAsync(cancellationToken);
         var discount = happyHour.Value.Discount;
