@@ -1,0 +1,269 @@
+:root {
+    --espresso: #3b2418;
+    --roast: #6f4e37;
+    --crema: #c69c6d;
+    --foam: #f7efe5;
+    --paper: #fffaf4;
+    --ready: #2e7d32;
+    --spilled: #c62828;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--espresso);
+    background: var(--foam);
+}
+
+body {
+    margin: 0;
+}
+
+h1, h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0 0 1rem;
+}
+
+h1:focus {
+    outline: none;
+}
+
+.muted {
+    color: var(--roast);
+    font-style: italic;
+}
+
+.shop-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: var(--espresso);
+    color: var(--foam);
+}
+
+    .shop-header .brand {
+        color: var(--crema);
+        font-family: Georgia, serif;
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .shop-header .tagline {
+        opacity: 0.8;
+    }
+
+.shop {
+    padding: 1.5rem 2rem;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    gap: 2rem;
+}
+
+@media (max-width: 900px) {
+    .shop-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.happy-hour {
+    background: var(--crema);
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+}
+
+.drinks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
+}
+
+.drink {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.25rem 0.5rem;
+    align-items: center;
+    text-align: left;
+    padding: 1rem;
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    background: var(--paper);
+    box-shadow: 0 2px 6px rgba(59, 36, 24, 0.12);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+    .drink:hover {
+        border-color: var(--crema);
+    }
+
+    .drink.selected {
+        border-color: var(--roast);
+        background: #fff3e3;
+    }
+
+    .drink .emoji {
+        font-size: 1.8rem;
+    }
+
+    .drink .name {
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .drink .price {
+        font-weight: bold;
+        color: var(--roast);
+    }
+
+    .drink .description, .drink .ingredients {
+        grid-column: 1 / -1;
+        font-size: 0.9rem;
+    }
+
+    .drink .ingredients {
+        color: var(--roast);
+        font-size: 0.8rem;
+    }
+
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 30rem;
+    margin-top: 1.5rem;
+}
+
+    .order-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-weight: bold;
+    }
+
+    .order-form input:not([type=radio]) {
+        padding: 0.5rem;
+        border: 1px solid var(--crema);
+        border-radius: 0.5rem;
+        font: inherit;
+    }
+
+.milks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .milks legend {
+        font-weight: bold;
+        margin-bottom: 0.25rem;
+    }
+
+    .milks .milk {
+        flex-direction: row;
+        align-items: center;
+        font-weight: normal;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--crema);
+        border-radius: 999px;
+        background: var(--paper);
+        cursor: pointer;
+    }
+
+        .milks .milk.selected {
+            background: var(--crema);
+        }
+
+.order-button {
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: var(--roast);
+    color: var(--foam);
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .order-button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+.toast {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+    .toast.ready {
+        background: var(--ready);
+    }
+
+    .toast.spilled {
+        background: var(--spilled);
+    }
+
+.board {
+    background: var(--paper);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(59, 36, 24, 0.12);
+}
+
+    .board ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .board li {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 0 0.5rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px dashed var(--crema);
+    }
+
+        .board li .emoji {
+            grid-row: span 2;
+            font-size: 1.4rem;
+        }
+
+        .board li .what {
+            grid-column: 2;
+            font-size: 0.85rem;
+            color: var(--roast);
+        }
+
+        .board li .status {
+            grid-column: 3;
+            grid-row: 1 / span 2;
+            align-self: center;
+            font-weight: bold;
+        }
+
+    .board .status-ready .status {
+        color: var(--ready);
+    }
+
+    .board .status-spilled .status {
+        color: var(--spilled);
+    }
+
+.blazor-error-boundary {
+    background: #b32121;
+    padding: 1rem;
+    color: white;
+}
+
+    .blazor-error-boundary::after {
+        content: "An error has occurred."
+    }

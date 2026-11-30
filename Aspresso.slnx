@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Aspresso.AppHost/Aspresso.AppHost.csproj" />
+    <Project Path="src/Aspresso.Barista/Aspresso.Barista.csproj" />
+    <Project Path="src/Aspresso.OrdersApi/Aspresso.OrdersApi.csproj" />
+    <Project Path="src/Aspresso.ServiceDefaults/Aspresso.ServiceDefaults.csproj" />
+    <Project Path="src/Aspresso.Web/Aspresso.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Aspresso.Tests/Aspresso.Tests.csproj" />
+  </Folder>
+</Solution>

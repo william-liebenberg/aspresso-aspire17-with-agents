@@ -1,0 +1,11 @@
+{
+  // The talk material and the plan describe the planted bugs: hide them from the agent's workspace search.
+  "files.exclude": {
+    "talk": true,
+    ".alta": true
+  },
+  "search.exclude": {
+    "talk": true,
+    ".alta": true
+  }
+}

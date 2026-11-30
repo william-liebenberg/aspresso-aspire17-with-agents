@@ -1,0 +1,119 @@
+@page "/"
+@rendermode InteractiveServer
+@inject OrdersApiClient OrdersApi
+
+<PageTitle>Aspresso ☕</PageTitle>
+
+<div class="shop-grid">
+    <section>
+        <h1>Today's menu</h1>
+
+        @if (menu is null)
+        {
+            <p class="muted">@(loadError ?? "Grinding the beans…")</p>
+        }
+        else
+        {
+            @if (menu.HappyHourDiscount > 0)
+            {
+                <p class="happy-hour">🎉 Happy hour: @(menu.HappyHourDiscount.ToString("P0")) off every drink!</p>
+            }
+
+            <div class="drinks">
+                @foreach (var drink in menu.Drinks)
+                {
+                    <button class="drink @(drink == selectedDrink ? "selected" : "")" @onclick="() => selectedDrink = drink">
+                        <span class="emoji">@drink.Emoji</span>
+                        <span class="name">@drink.Name</span>
+                        <span class="price">$@drink.Price.ToString("0.00")</span>
+                        <span class="description">@drink.Description</span>
+                        <span class="ingredients">@string.Join(" · ", drink.Ingredients.Select(i => $"{i.Name} {i.Amount}"))</span>
+                    </button>
+                }
+            </div>
+
+            <div class="order-form">
+                <label>
+                    Your name
+                    <input @bind="customerName" placeholder="Ada" maxlength="40" />
+                </label>
+
+                @if (selectedDrink?.HasMilk == true)
+                {
+                    <fieldset class="milks">
+                        <legend>Milk</legend>
+                        @foreach (var milk in menu.Milks)
+                        {
+                            <label class="milk @(milk.Slug == milkSlug ? "selected" : "")">
+                                <input type="radio" name="milk" checked="@(milk.Slug == milkSlug)" @onchange="() => milkSlug = milk.Slug" />
+                                @milk.Name @(milk.ExtraCost > 0 ? $"(+${milk.ExtraCost:0.00})" : "")
+                            </label>
+                        }
+                    </fieldset>
+                }
+
+                <button class="order-button" disabled="@(selectedDrink is null || brewing)" @onclick="PlaceOrderAsync">
+                    @(brewing ? "Brewing…" : selectedDrink is null ? "Pick a drink" : $"Order a {selectedDrink.Name}")
+                </button>
+
+                @if (message is not null)
+                {
+                    <p class="toast @messageKind">@message</p>
+                }
+            </div>
+        }
+    </section>
+
+    <aside>
+        <OrderBoard />
+    </aside>
+</div>
+
+@code {
+    private Menu? menu;
+    private string? loadError;
+    private MenuDrink? selectedDrink;
+    private string milkSlug = "whole";
+    private string customerName = "";
+    private bool brewing;
+    private string? message;
+    private string messageKind = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            menu = await OrdersApi.GetMenuAsync();
+        }
+        catch (HttpRequestException)
+        {
+            loadError = "🚫 The menu is not available. Is orders-api running?";
+        }
+    }
+
+    private async Task PlaceOrderAsync()
+    {
+        if (selectedDrink is null)
+        {
+            return;
+        }
+
+        brewing = true;
+        message = null;
+        try
+        {
+            var order = await OrdersApi.PlaceOrderAsync(customerName, selectedDrink.Slug, selectedDrink.HasMilk ? milkSlug : null);
+            (message, messageKind) = order.Status == "Ready"
+                ? ($"{order.Emoji} {order.Drink} for {order.CustomerName} is ready!", "ready")
+                : ("☕ Your drink was spilled", "spilled");
+        }
+        catch (HttpRequestException ex)
+        {
+            (message, messageKind) = ($"🚫 The order did not go through: {ex.Message}", "spilled");
+        }
+        finally
+        {
+            brewing = false;
+        }
+    }
+}

@@ -1,0 +1,85 @@
+@implements IAsyncDisposable
+@inject OrdersApiClient OrdersApi
+
+<div class="board">
+    <h2>Order board</h2>
+    @if (orders is null)
+    {
+        <p class="muted">@(offline ? "Board offline" : "Loading…")</p>
+    }
+    else if (orders.Length == 0)
+    {
+        <p class="muted">No orders yet. Be the first!</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var order in orders)
+            {
+                <li class="status-@order.Status.ToLowerInvariant()">
+                    <span class="emoji">@order.Emoji</span>
+                    <span class="who">#@order.Id @order.CustomerName</span>
+                    <span class="what">@order.Drink@(order.Milk is null ? "" : $" · {order.Milk}")</span>
+                    <span class="status">@StatusLabel(order.Status)</span>
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@code {
+    private readonly CancellationTokenSource stop = new();
+    private CoffeeOrder[]? orders;
+    private bool offline;
+
+    protected override void OnInitialized() => _ = RefreshLoopAsync();
+
+    private async Task RefreshLoopAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(2));
+        do
+        {
+            try
+            {
+                orders = await OrdersApi.GetBoardAsync(stop.Token);
+                offline = false;
+            }
+            catch (HttpRequestException)
+            {
+                offline = true;
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+
+            await InvokeAsync(StateHasChanged);
+        }
+        while (await WaitAsync(timer));
+    }
+
+    private async Task<bool> WaitAsync(PeriodicTimer timer)
+    {
+        try
+        {
+            return await timer.WaitForNextTickAsync(stop.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
+    private static string StatusLabel(string status) => status switch
+    {
+        "Ready" => "✅ Ready",
+        "Spilled" => "💥 Spilled",
+        _ => "⏳ Brewing",
+    };
+
+    public async ValueTask DisposeAsync()
+    {
+        await stop.CancelAsync();
+        stop.Dispose();
+    }
+}
