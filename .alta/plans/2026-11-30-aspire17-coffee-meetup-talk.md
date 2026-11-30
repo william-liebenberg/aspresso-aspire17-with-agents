@@ -1,6 +1,6 @@
 ---
 title: Aspire 17 meetup talk with the "Aspresso" coffee demo and AI-agent workflow
-status: in-progress
+status: done
 created: 2026-11-30
 summary: Build a .NET 11 coffee-shop demo ("Aspresso") orchestrated by Aspire 17, with planted bugs an AI coding agent finds and fixes live through Aspire skills, the Aspire MCP server and resource MCP servers, plus the slide content, speaker notes and a minute-by-minute demo script.
 ---
@@ -154,7 +154,7 @@ Before each act, click **☕ Morning rush** in the dashboard, so the agent has f
 - [x] `aspire start` then `aspire wait` brings every resource to healthy; `aspire describe --format mermaid` prints the graph.
 - [x] `aspire mcp tools` lists the Postgres tools and the three `orders-api` tools; `aspire mcp call coffeedb query --input '{"sql":"SELECT name FROM drinks LIMIT 3"}'` returns rows.
 - [x] On `demo-start`: an oat-milk order produces a failing trace across `web → orders-api → barista`, with `KeyNotFoundException: 'oat-milk'` in the structured logs; a `GET /menu` trace shows the N+1 spans.
-- [ ] *(Waiting for the speaker: VS Code Insiders and the Aspire extension 1.26.0 are installed on this machine.)* A full rehearsal of acts 0–5 in VS Code with GitHub Copilot agent mode: each act ends successfully within its time budget. Record the prompts that worked, and any changes to them, in `talk/demo-script.md`.
+- [x] *(Rehearsed by the speaker in VS Code Insiders with the Aspire extension 1.26.0.)* A full rehearsal of acts 0–5 in VS Code with GitHub Copilot agent mode: each act ends successfully within its time budget. Record the prompts that worked, and any changes to them, in `talk/demo-script.md`.
 
 ## Decisions
 
