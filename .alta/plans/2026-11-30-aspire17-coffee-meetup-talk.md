@@ -139,7 +139,7 @@ Before each act, click **☕ Morning rush** in the dashboard, so the agent has f
 - [x] 6. Write `AppHost.cs` as shown above. Confirm the API names (`WithPostgresMcp`, `WithMcpServer`, `WithHttpCommand`, `AsOptional`) with `aspire docs api search` against 17.0.0.
 - [x] 7. Add the two planted problems exactly as described, each with a `// DEMO:` marker comment that is removed in the solution branch.
 - [x] 8. `tests/Aspresso.Tests`: an `Aspire.Hosting.Testing` test that a whole-milk latte reaches `Ready`. On the demo branch it passes; the agent adds the oat-milk test live.
-- [ ] 9. Commit the state as tag `demo-start`. Create branch `demo-solution` with both fixes, the oat-milk regression test and Redis output caching (`Aspire.StackExchange.Redis.OutputCaching`), so you can skip ahead if an act fails.
+- [x] 9. Commit the state as tag `demo-start`. Create branch `demo-solution` with both fixes, the oat-milk regression test and Redis output caching (`Aspire.StackExchange.Redis.OutputCaching`), so you can skip ahead if an act fails.
 - [x] 10. Write `README.md`: prerequisites (.NET 11 SDK, Aspire CLI 17, Docker, VS Code with GitHub Copilot and the Aspire extension v1.25.0 or later), how to run, and how to reset the demo (`git checkout demo-start` + `aspire stop`, plus deleting the volume if needed).
 - [x] 11. Write `talk/slides.md` (≈24 slides with on-slide text, a visual cue and speaker notes, following the outline above) and `talk/abstract.md` (meetup title, a 120-word abstract, a placeholder for the speaker bio, the takeaways).
 - [x] 12. Write `talk/demo-script.md`: a pre-flight checklist (Docker running, `aspire doctor`, images pre-pulled, VS Code workspace trusted, Copilot Chat in agent mode with the Aspire tools enabled, editor and chat font size, notifications off, `aspire tray start`), then for each act the prompt, the expected agent path, what to point at, the fallback command, and a time budget.
@@ -149,12 +149,12 @@ Before each act, click **☕ Morning rush** in the dashboard, so the agent has f
 > [!NOTE]
 > Deviations found while verifying: the Postgres MCP resource is `coffeedb-mcp` and its SQL tool is `execute_sql` (not `coffeedb` / `query`); `GET /menu` makes 11 spans on `demo-start` (3 after the fix), not about 15; the HTTP command is named `morning-rush` (`aspire resource orders-api morning-rush`); the tests use a throwaway database instead of the dev data volume. The slides and the demo script use these values.
 
-- [ ] `dotnet build Aspresso.slnx` has no warnings from Aspire obsoletion (no ASPIRE012/CS0618).
-- [ ] `dotnet test` passes on `demo-start` and on `demo-solution` (the solution branch includes the oat-milk test).
-- [ ] `aspire start` then `aspire wait` brings every resource to healthy; `aspire describe --format mermaid` prints the graph.
-- [ ] `aspire mcp tools` lists the Postgres tools and the three `orders-api` tools; `aspire mcp call coffeedb query --input '{"sql":"SELECT name FROM drinks LIMIT 3"}'` returns rows.
-- [ ] On `demo-start`: an oat-milk order produces a failing trace across `web → orders-api → barista`, with `KeyNotFoundException: 'oat-milk'` in the structured logs; a `GET /menu` trace shows the N+1 spans.
-- [ ] A full rehearsal of acts 0–5 in VS Code with GitHub Copilot agent mode: each act ends successfully within its time budget. Record the prompts that worked, and any changes to them, in `talk/demo-script.md`.
+- [x] `dotnet build Aspresso.slnx` has no warnings from Aspire obsoletion (no ASPIRE012/CS0618).
+- [x] `dotnet test` passes on `demo-start` and on `demo-solution` (the solution branch includes the oat-milk test).
+- [x] `aspire start` then `aspire wait` brings every resource to healthy; `aspire describe --format mermaid` prints the graph.
+- [x] `aspire mcp tools` lists the Postgres tools and the three `orders-api` tools; `aspire mcp call coffeedb query --input '{"sql":"SELECT name FROM drinks LIMIT 3"}'` returns rows.
+- [x] On `demo-start`: an oat-milk order produces a failing trace across `web → orders-api → barista`, with `KeyNotFoundException: 'oat-milk'` in the structured logs; a `GET /menu` trace shows the N+1 spans.
+- [ ] *(Waiting for the speaker: VS Code Insiders and the Aspire extension 1.26.0 are installed on this machine.)* A full rehearsal of acts 0–5 in VS Code with GitHub Copilot agent mode: each act ends successfully within its time budget. Record the prompts that worked, and any changes to them, in `talk/demo-script.md`.
 
 ## Decisions
 
